@@ -1,24 +1,20 @@
 name: Metrics
 on:
-  schedule: [{cron: "0 * * * *"}]   # Runs hourly
-  workflow_dispatch:                 # Allows manual trigger
-  push:
-    branches: ["master", "main"]    # Runs on push to master/main branches
-
+  schedule: [{cron: "0 * * * *"}]
+  workflow_dispatch:
+  push: {branches: ["master", "main"]}
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
     permissions:
-      contents: write              # Write access to the repository contents
+      contents: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2   # Ensure the repository is checked out
-
-      - name: Generate Metrics
-        uses: lowlighter/metrics@latest
+      - uses: lowlighter/metrics@latest
         with:
           filename: love.svg
           token: ${{ secrets.METRICS_TOKEN }}
+      
+          # Options
           user: 88JC
           template: classic
           base: header, activity, community, repositories, metadata
@@ -43,121 +39,3 @@ jobs:
           plugin_reactions_limit_discussions_comments: 100
           plugin_reactions_limit_issues: 100
           users_ignored: 88JC
-
-      - name: Commit Changes
-        run: |
-          git config --local user.name "88JC"
-          git config --local user.email "chan@jecky.id"
-          git add -A
-          
-          arr=(
-            "turu(bot)✔️: Time to shine! ✨"
-            "turu(bot)✔️: Let’s celebrate! 🎉"
-            "turu(bot)✔️: Bringing the party! 🎊"
-            "turu(bot)✔️: Holiday vibes! 🎄"
-            "turu(bot)✔️: Boom! Here we go! 🧨"
-            "turu(bot)✔️: Soaring high! 🦅"
-            "turu(bot)✔️: Springing into action! 🐣"
-            "turu(bot)✔️: Buzzing with excitement! 🐝"
-            "turu(bot)✔️: Roaring into the day! 🐅"
-            "turu(bot)✔️: Wild and free! 🐆"
-            "turu(bot)✔️: Ready to rumble! 🐘"
-            "turu(bot)✔️: Let’s make waves! 🌊"
-            "turu(bot)✔️: Here comes the fun! 🎈"
-            "turu(bot)✔️: Keep it wild! 🌟"
-            "turu(bot)✔️: Chasing dreams! 🌈"
-            "turu(bot)✔️: Unleashing the magic! 🪄"
-            "turu(bot)✔️: Here’s to new adventures! 🌍"
-            "turu(bot)✔️: Let’s get this party started! 🎊"
-            "turu(bot)✔️: Epic moments ahead! 🚀"
-            "turu(bot)✔️: Jumping into action! 🦘"
-            "turu(bot)✔️: Embracing the chaos! 🔥"
-            "turu(bot)✔️: Roaring into the future! 🦁"
-            "turu(bot)✔️: Nature’s calling! 🍃"
-            "turu(bot)✔️: Time for a roar-some update! 🐉"
-            "turu(bot)✔️: Adventure is out there! 🗺️"
-            "turu(bot)✔️: Let’s light up the night! 🌌"
-            "turu(bot)✔️: Dream big, roar loud! 🌟"
-            "turu(bot)✔️: Fresh ideas incoming! 💡"
-            "turu(bot)✔️: Keep pushing forward! 🔝"
-            "turu(bot)✔️: Here’s to our next chapter! 📖"
-            "turu(bot)✔️: Time for some fun-tastic updates! 🎇"
-            "turu(bot)✔️: Let’s create some magic! ✨"
-            "turu(bot)✔️: Time to bring the energy! ⚡"
-            "turu(bot)✔️: Let’s make it legendary! 🏆"
-            "turu(bot)✔️: The sky's the limit! ☁️"
-            "turu(bot)✔️: Crafting something special! 🎨"
-            "turu(bot)✔️: Fueling the excitement! 🔥"
-            "turu(bot)✔️: Let’s spark some joy! 💥"
-            "turu(bot)✔️: Onward and upward! ⬆️"
-            "turu(bot)✔️: Bringing the heat! 🔥"
-            "turu(bot)✔️: Keeping the momentum going! 🔄"
-            "turu(bot)✔️: Ready for action! ⚔️"
-            "turu(bot)✔️: Celebrate every moment! 🥳"
-            "turu(bot)✔️: Adventure awaits! 🚀"
-            "turu(bot)✔️: Let’s explore new horizons! 🧭"
-            "turu(bot)✔️: Crafting the future! 🔮"
-            "turu(bot)✔️: Together, we can do anything! 🤝"
-            "turu(bot)✔️: Magic is in the air! 🎩"
-            "turu(bot)✔️: Let’s turn dreams into reality! 🌌"
-            "turu(bot)✔️: The fun has just begun! 🎊"
-            "turu(bot)✔️: Let’s dance into the weekend! 💃"
-            "turu(bot)✔️: Seizing the moment! ⏳"
-            "turu(bot)✔️: Finding joy in the journey! 🌟"
-            "turu(bot)✔️: Let’s chase the sunset! 🌅"
-            "turu(bot)✔️: Time for a little adventure! 🎒"
-            "turu(bot)✔️: Together, we roar! 🦁"
-            "turu(bot)✔️: Keep dreaming, keep roaring! 🦄"
-            "turu(bot)✔️: Celebrating small victories! 🏅"
-            "turu(bot)✔️: Let’s make some noise! 📣"
-            "turu(bot)✔️: Sparkling with ideas! 💎"
-            "turu(bot)✔️: Time to spread some cheer! 🎊"
-            "turu(bot)✔️: Adventure is calling! 📞"
-            "turu(bot)✔️: Roaring with creativity! 🎨"
-            "turu(bot)✔️: Keeping it real! 🥳"
-            "turu(bot)✔️: Let’s shine bright! 🌟"
-            "turu(bot)✔️: Roaring through the challenges! 💪"
-            "turu(bot)✔️: Let’s conquer the day! 🏔️"
-            "turu(bot)✔️: Here comes the sunshine! ☀️"
-            "turu(bot)✔️: Time for some wild fun! 🎉"
-            "turu(bot)✔️: Chasing rainbows! 🌈"
-            "turu(bot)✔️: Embrace the journey! 🌍"
-            "turu(bot)✔️: The journey is the destination! 🛤️"
-            "turu(bot)✔️: Here’s to a brighter future! ☀️"
-            "turu(bot)✔️: Let’s explore the unknown! 🌌"
-            "turu(bot)✔️: Embracing the adventure! 🗺️"
-            "turu(bot)✔️: Capturing the magic! 📸"
-            "turu(bot)✔️: Time to innovate! ⚙️"
-            "turu(bot)✔️: Together, we rise! ⛰️"
-            "turu(bot)✔️: Creating our own path! 🛤️"
-            "turu(bot)✔️: Time for a little mischief! 😈"
-            "turu(bot)✔️: Let’s share some laughter! 😂"
-            "turu(bot)✔️: Turning dreams into reality! 🌈"
-            "turu(bot)✔️: Fueling the fire within! 🔥"
-            "turu(bot)✔️: Let’s make magic happen! ✨"
-            "turu(bot)✔️: Life is an adventure! 🗺️"
-            "turu(bot)✔️: Here’s to the dreamers! 🌠"
-            "turu(bot)✔️: Making waves in the universe! 🌊"
-            "turu(bot)✔️: Let’s dive into creativity! 🐠"
-            "turu(bot)✔️: Chasing our passions! ❤️"
-            "turu(bot)✔️: Spreading positivity everywhere! 🌼"
-            "turu(bot)✔️: Let’s take the leap! 🐾"
-            "turu(bot)✔️: Embrace the chaos! 🎉"
-            "turu(bot)✔️: Let’s turn the page! 📖"
-            "turu(bot)✔️: Adventure starts here! 🚀"
-            "turu(bot)✔️: Making the world brighter! 🌞"
-            "turu(bot)✔️: Here’s to new experiences! 🌍"
-            "turu(bot)✔️: Let’s spark some change! ⚡"
-            "turu(bot)✔️: Time to share the love! ❤️"
-            "turu(bot)✔️: Let’s make some magic! 🎩"
-            "turu(bot)✔️: Here’s to the creators! 🎨"
-            "turu(bot)✔️: Let’s rise to the challenge! 🏋️"
-            "turu(bot)✔️: Time to shine together! ✨"
-            "turu(bot)✔️: Creating our masterpiece! 🎨"
-            "turu(bot)✔️: Let’s celebrate our victories! 🏆"
-            "turu(bot)✔️: Here comes the fun! 🎈"
-          )
-          
-          rand=$((RANDOM % ${#arr[@]}))
-          
-          git commit -m "${arr[$rand]}"
