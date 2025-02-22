@@ -1,1 +1,1 @@
-![LOVE](./love.svg)
+![LOVE](./img/love.svg)
