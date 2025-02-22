@@ -1,6 +1,85 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="refresh" content="0; url=love.svg">
+    <title>WHAT ARE YOU DOING HERE</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            animation: backgroundBlink 1s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .background-images {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .background-images img {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: float 3s infinite ease-in-out;
+        }
+        .greeting {
+            text-align: center;
+            padding: 20px;
+            z-index: 1;
+        }
+        .troll {
+            width: 200px;
+            height: 200px;
+            margin-top: 20px;
+            animation: spin 3s infinite linear;
+            cursor: pointer;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(20px); }
+        }
+        @keyframes backgroundBlink {
+            0% { background-color: rgba(240, 240, 240, 0.7); }
+            50% { background-color: rgba(255, 0, 0, 0.7); }
+            100% { background-color: rgba(240, 240, 240, 0.7); }
+        }
+    </style>
 </head>
-</html> 
+<body>
+    <div class="background-images">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 10%; left: 10%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 20%; left: 80%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 70%; left: 15%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 60%; left: 75%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 40%; left: 45%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 30%; left: 25%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 80%; left: 50%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 15%; left: 60%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 50%; left: 30%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 25%; left: 90%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 90%; left: 40%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 5%; left: 35%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 85%; left: 85%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 45%; left: 15%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 75%; left: 65%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 35%; left: 95%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 95%; left: 25%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 65%; left: 5%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 55%; left: 55%;">
+        <img src="https://media.tenor.com/mXyG5HYY1LkAAAAi/troll.gif" style="top: 8%; left: 70%;">
+    </div>
+    <div class="greeting">
+        <h1 style="animation: float 2s infinite ease-in-out">WHAT ARE YOU DOING HERE?</h1>
+        <h3 style="animation: float 2s infinite ease-in-out 0.5s">IT'S JUST A PLACE TO STORE IMAGES.</h3>
+    </div>
+</body>
+</html>
