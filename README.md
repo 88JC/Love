@@ -1,1 +1,1 @@
-![LOVE](./github-metrics.svg)
+![LOVE](./love.svg)
